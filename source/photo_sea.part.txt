@@ -1,0 +1,32 @@
+partdown 2
+part "Photo, seaside" {
+  use front = part("front_w.part")
+  material "Photo paper" (density: 0.001 g/mm3)
+  color "#fbfaf6"
+  bought
+  designation ""
+  let w = front.photo_w
+  let h = front.photo_h
+  // An Instax Mini picture is 46 x 62, with the wide white border below it
+  let pw = 46
+  let ph = 62
+  // rough: the top border is a guess
+  let py = h / 2 - 7 - ph / 2
+  sketch sheet_plan on xy { sheet = rect(w, h) }
+  sheet = extrude(sheet_plan, 0.25)
+  color sheet.bottom "#2f2e31"
+  // rough: a stand-in picture
+  sketch picture_plan on xy(0.25) { picture = rect(pw, ph, center: [0, py]) }
+  picture = extrude(picture_plan, 0.02)
+  color picture.top "#f3c9a5"
+  sketch sun_plan on xy(0.25) { sun = circle(d: 13, center: [pw * 0.16, py + ph * 0.14]) }
+  sun = extrude(sun_plan, 0.03)
+  color sun.top "#f08a5d"
+  sketch sea_plan on xy(0.25) { sea = rect(pw, ph * 0.36, center: [0, py - ph * 0.32]) }
+  sea = extrude(sea_plan, 0.04)
+  color sea.top "#3f8a9b"
+  sketch sand_plan on xy(0.25) { sand = polygon([[pw * -0.5, py + ph * -0.5], [pw * 0.5, py + ph * -0.5], [pw * 0.5, py + ph * -0.42], [pw * -0.5, py + ph * -0.28]]) }
+  sand = extrude(sand_plan, 0.05)
+  color sand.top "#e9dcc0"
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

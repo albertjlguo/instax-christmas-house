@@ -1,0 +1,91 @@
+partdown 2
+part "Back, white" {
+  material "PLA"
+  color "#f6f5f1"
+  made by print(walls: 3, infill: 20, supports: false, multicolor: true, in_place: true, piece: "house")
+  // The photo sizes are set once, in the front
+  use front = part("front_w.part")
+  let room_w = front.photo_w + 2 * front.photo_gap
+  let room_h = front.photo_h + 2 * front.photo_gap
+  let cx = -36
+  let cy = 11 + room_h / 2
+
+  // The outside is z = 0 and lies on the bed. x is to the right and y up as you look at the outside. The hinge runs along x = 0
+  sketch house_plan on xy(-4.0) { house = polygon([[-0.200, 98.200], [-36.000, 132.000], [-52.000, 116.889], [-52.000, 130.000], [-60.500, 130.000], [-60.500, 108.861], [-72.000, 98.000], [-72.000, 0.000], [-0.200, 0.000]]) }
+  panel = extrude(house_plan, 4.0)
+
+  // why: the roof keeps clear of the hinge, so that opened too far the halves meet along the whole hinge and not at two thin tips
+  sketch roof_corner_plan on xz(-98) { round = circle(r: 5.0, center: [0, -4.2]) }
+  roof_corner = cut(roof_corner_plan, depth: 8)
+
+  // Room for the other half's knuckles, 0.5 all round
+  sketch bay1_plan on xz(-19.4) { round = circle(r: 5.0, center: [0, -4.2]) }
+  bay1 = cut(bay1_plan, depth: 20.0)
+  sketch bay2_plan on xz(-58.6) { round = circle(r: 5.0, center: [0, -4.2]) }
+  bay2 = cut(bay2_plan, depth: 20.0)
+
+  // Knuckles, 0.4 apart, flat where they lie on the bed
+  sketch knuckle1_plan on xz(-19.4) { knuckle = circle(r: 4.5, center: [0, -4.2]) & rect(12, 12, center: [0, -6]) + rect(7, 4.0, center: [-3.5, -2.0]) }
+  knuckle1 = extrude(knuckle1_plan, 19.4)
+  sketch knuckle2_plan on xz(-58.6) { knuckle = circle(r: 4.5, center: [0, -4.2]) & rect(12, 12, center: [0, -6]) + rect(7, 4.0, center: [-3.5, -2.0]) }
+  knuckle2 = extrude(knuckle2_plan, 19.2)
+  sketch knuckle3_plan on xz(-98.0) { knuckle = circle(r: 4.5, center: [0, -4.2]) & rect(12, 12, center: [0, -6]) + rect(7, 4.0, center: [-3.5, -2.0]) }
+  knuckle3 = extrude(knuckle3_plan, 19.4)
+
+  // Hollow cones, 0.4 clear of the solid ones all round
+  // why: the shape alone holds the halves together. Pins that gripped by bending worked loose in an earlier version
+  sketch socket1_plan on yz { half = polygon([[19.800, -4.200], [19.800, -0.830], [19.230, -1.400], [17.030, -3.600], [17.030, -4.200]]) }
+  socket1 = cut(socket1_plan, axis: x, at: -4.2)
+  sketch socket2_plan on yz { half = polygon([[39.000, -4.200], [39.000, -0.830], [39.570, -1.400], [41.770, -3.600], [41.770, -4.200]]) }
+  socket2 = cut(socket2_plan, axis: x, at: -4.2)
+  sketch socket3_plan on yz { half = polygon([[59.000, -4.200], [59.000, -0.830], [58.430, -1.400], [56.230, -3.600], [56.230, -4.200]]) }
+  socket3 = cut(socket3_plan, axis: x, at: -4.2)
+  sketch socket4_plan on yz { half = polygon([[78.200, -4.200], [78.200, -0.830], [78.770, -1.400], [80.970, -3.600], [80.970, -4.200]]) }
+  socket4 = cut(socket4_plan, axis: x, at: -4.2)
+
+  // why: the first layer spreads, so the gaps between knuckles open from 0.4 to 1.1 at the bed
+  sketch bed_gaps_plan on yz { gaps = polygon([[19.050, 0.010], [20.150, 0.010], [19.800, -0.400], [19.400, -0.400]]) + polygon([[38.650, 0.010], [39.750, 0.010], [39.400, -0.400], [39.000, -0.400]]) + polygon([[58.250, 0.010], [59.350, 0.010], [59.000, -0.400], [58.600, -0.400]]) + polygon([[77.850, 0.010], [78.950, 0.010], [78.600, -0.400], [78.200, -0.400]]) }
+  bed_gaps = cut(bed_gaps_plan, depth: 5.2, both: true)
+
+  // Two photos lie back to back in here: one looks out of the window, one looks inside
+  sketch room_plan on xy(-1.6) { room = rect(room_w, room_h, center: [cx, cy]) }
+  room = cut(room_plan, depth: 2.4)
+  sketch window_plan on xy { window = rect(47, 63, center: [cx, 59.3], corner: 1) }
+  window = cut(window_plan, depth: 2.1)
+  // Four corners hold the photos
+  sketch corners_plan on xy(-4.0) {
+    top_right = polygon([[cx + (room_w / 2 + 0.6), cy + (room_h / 2 + 0.6)], [cx + (room_w / 2 - 7), cy + (room_h / 2 + 0.6)], [cx + (room_w / 2 - 7), cy + (room_h / 2 + 0)], [cx + (room_w / 2 + 0), cy + (room_h / 2 - 7)], [cx + (room_w / 2 + 0.6), cy + (room_h / 2 - 7)]])
+    top_left = polygon([[cx - (room_w / 2 + 0.6), cy + (room_h / 2 + 0.6)], [cx - (room_w / 2 - 7), cy + (room_h / 2 + 0.6)], [cx - (room_w / 2 - 7), cy + (room_h / 2 + 0)], [cx - (room_w / 2 + 0), cy + (room_h / 2 - 7)], [cx - (room_w / 2 + 0.6), cy + (room_h / 2 - 7)]])
+    low_left = polygon([[cx - (room_w / 2 + 0.6), cy - (room_h / 2 + 0.6)], [cx - (room_w / 2 - 7), cy - (room_h / 2 + 0.6)], [cx - (room_w / 2 - 7), cy - (room_h / 2 + 0)], [cx - (room_w / 2 + 0), cy - (room_h / 2 - 7)], [cx - (room_w / 2 + 0.6), cy - (room_h / 2 - 7)]])
+    low_right = polygon([[cx + (room_w / 2 + 0.6), cy - (room_h / 2 + 0.6)], [cx + (room_w / 2 - 7), cy - (room_h / 2 + 0.6)], [cx + (room_w / 2 - 7), cy - (room_h / 2 + 0)], [cx + (room_w / 2 + 0), cy - (room_h / 2 - 7)], [cx + (room_w / 2 + 0.6), cy - (room_h / 2 - 7)]])
+  }
+  corners = extrude(corners_plan, 2.4 - front.room_deep)
+  // A bevel for a fingertip, to open the house
+  sketch finger_plan on xz(1) { bevel = polygon([[-72.010, -4.010], [-72.010, -2.200], [-70.200, -4.010]]) }
+  finger = cut(finger_plan, depth: 102)
+
+  // The red lies in here, flush with the outside: the first two layers of the print
+  sketch red_plan on xy {
+    roof_snow = polygon([[-73.000, 97.056], [-36.000, 133.000], [1.000, 97.056], [1.000, 87.977], [-36.000, 122.922], [-73.000, 87.977]])
+    snow_drips = circle(r: 4.4, center: [-36.000, 125.122]) + circle(r: 3.3, center: [-42.600, 118.088]) + circle(r: 4.2, center: [-48.600, 112.422]) + circle(r: 3.4, center: [-55.200, 106.188]) + circle(r: 4.0, center: [-61.400, 100.333]) + circle(r: 3.3, center: [-67.600, 94.477]) + circle(r: 3.3, center: [-29.400, 118.088]) + circle(r: 4.2, center: [-23.400, 112.422]) + circle(r: 3.4, center: [-16.800, 106.188]) + circle(r: 4.0, center: [-10.600, 100.333]) + circle(r: 3.3, center: [-4.400, 94.477])
+    frame = rect(52, 68, center: [-36, 59.3], corner: 1.5)
+    sill = slot(from: [-63.2, 25.2], to: [-8.8, 25.2], width: 3.6) + circle(r: 2.6, center: [-57.000, 24.400]) + circle(r: 2.2, center: [-45.000, 24.400]) + circle(r: 2.7, center: [-32.000, 24.400]) + circle(r: 2.3, center: [-19.000, 24.400])
+    ground_snow = path([-73, -1], line([1, -1]), line([1, 5.492]), spline([[-5.167, 4.086], [-11.333, 3.141], [-17.500, 3.505], [-23.667, 4.851], [-29.833, 5.972], [-36.000, 5.862], [-42.167, 4.620], [-48.333, 3.360], [-54.500, 3.212], [-60.667, 4.309], [-66.833, 5.667], [-73.000, 6.068]]))
+    chimney_cap = rect(10, 3.4, center: [-56.25, 129.2])
+    year = text("2026", height: 7.6, font: bold, at: [-36, 9.6], align: center)
+    firs = polygon([[-65.180, 6.655], [-57.120, 6.655], [-61.150, 11.785]]) + polygon([[-64.374, 9.733], [-57.926, 9.733], [-61.150, 14.635]]) + polygon([[-63.568, 12.583], [-58.732, 12.583], [-61.150, 18.055]]) + rect(1.8, 4.30, center: [-61.15, 5.10]) + polygon([[-55.690, 4.645], [-50.110, 4.645], [-52.900, 8.200]]) + polygon([[-55.132, 6.778], [-50.668, 6.778], [-52.900, 10.175]]) + polygon([[-54.574, 8.753], [-51.226, 8.753], [-52.900, 12.545]]) + rect(1.8, 4.30, center: [-52.90, 3.09]) + polygon([[-21.890, 5.726], [-16.310, 5.726], [-19.100, 9.281]]) + polygon([[-21.332, 7.859], [-16.868, 7.859], [-19.100, 11.256]]) + polygon([[-20.774, 9.834], [-17.426, 9.834], [-19.100, 13.626]]) + rect(1.8, 4.30, center: [-19.10, 4.18]) + polygon([[-14.880, 5.035], [-6.820, 5.035], [-10.850, 10.165]]) + polygon([[-14.074, 8.113], [-7.626, 8.113], [-10.850, 13.015]]) + polygon([[-13.268, 10.963], [-8.432, 10.963], [-10.850, 16.435]]) + rect(1.8, 4.30, center: [-10.85, 3.49])
+    star = polygon([[-36.000, 113.000], [-33.976, 107.586], [-28.201, 107.334], [-32.725, 103.736], [-31.180, 98.166], [-36.000, 101.356], [-40.820, 98.166], [-39.275, 103.736], [-43.799, 107.334], [-38.024, 107.586]])
+    hinge_strip = rect(11.4, 200, center: [0.3, 60])
+    free_strip = rect(5.4, 98, center: [-69.3, 48.9])
+    house = polygon([[-0.200, 98.200], [-36.000, 132.000], [-52.000, 116.889], [-52.000, 130.000], [-60.500, 130.000], [-60.500, 108.861], [-72.000, 98.000], [-72.000, 0.000], [-0.200, 0.000]])
+    // Tips finer than the nozzle are rounded off
+    red = round(house - (roof_snow + snow_drips + frame + sill + ground_snow + chimney_cap + year + firs + star + hinge_strip + free_strip), 0.2)
+  }
+  red_seat = cut(red_plan, depth: 0.4)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge = place(origin: [0, 0, -4.2], z: [0, -1, 0], x: [1, 0, 0])
+  frame out_photo = place(origin: [cx, cy, -1.91], z: [0, 0, 1], x: [1, 0, 0])
+  frame in_photo = place(origin: [cx, cy, -1.29 - front.room_deep], z: [0, 0, -1], x: [-1, 0, 0])
+}

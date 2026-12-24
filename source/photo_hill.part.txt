@@ -1,0 +1,29 @@
+partdown 2
+part "Photo, hills" {
+  use front = part("front_w.part")
+  material "Photo paper" (density: 0.001 g/mm3)
+  color "#fbfaf6"
+  bought
+  designation ""
+  let w = front.photo_w
+  let h = front.photo_h
+  // An Instax Mini picture is 46 x 62, with the wide white border below it
+  let pw = 46
+  let ph = 62
+  // rough: the top border is a guess
+  let py = h / 2 - 7 - ph / 2
+  sketch sheet_plan on xy { sheet = rect(w, h) }
+  sheet = extrude(sheet_plan, 0.25)
+  color sheet.bottom "#2f2e31"
+  // rough: a stand-in picture
+  sketch picture_plan on xy(0.25) { picture = rect(pw, ph, center: [0, py]) }
+  picture = extrude(picture_plan, 0.02)
+  color picture.top "#a9cfe0"
+  sketch far_plan on xy(0.25) { far = polygon([[pw * -0.5, py + ph * -0.5], [pw * 0.5, py + ph * -0.5], [pw * 0.5, py + ph * -0.05], [pw * 0.22, py + ph * 0.2], [pw * 0, py + ph * -0.04], [pw * -0.2, py + ph * 0.1], [pw * -0.5, py + ph * -0.1]]) }
+  far = extrude(far_plan, 0.03)
+  color far.top "#6d8fa3"
+  sketch near_plan on xy(0.25) { near_hill = polygon([[pw * -0.5, py + ph * -0.5], [pw * 0.5, py + ph * -0.5], [pw * 0.5, py + ph * -0.3], [pw * 0.1, py + ph * -0.18], [pw * -0.5, py + ph * -0.25]]) }
+  near_hill = extrude(near_plan, 0.05)
+  color near_hill.top "#5f8f55"
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

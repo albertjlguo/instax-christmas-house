@@ -1,0 +1,25 @@
+partdown 2
+part "Front, red" {
+  material "PLA"
+  color "#e3262d"
+  made by print(walls: 3, infill: 100, supports: false, multicolor: true, in_place: true, piece: "house")
+  // The first two layers of the print. The same outline is cut out of the white
+  sketch red_plan on xy(-0.4) {
+    roof_snow = polygon([[-1.000, 97.056], [36.000, 133.000], [73.000, 97.056], [73.000, 87.977], [36.000, 122.922], [-1.000, 87.977]])
+    snow_drips = circle(r: 4.4, center: [36.000, 125.122]) + circle(r: 3.3, center: [29.400, 118.088]) + circle(r: 4.2, center: [23.400, 112.422]) + circle(r: 3.4, center: [16.800, 106.188]) + circle(r: 4.0, center: [10.600, 100.333]) + circle(r: 3.3, center: [4.400, 94.477]) + circle(r: 3.3, center: [42.600, 118.088]) + circle(r: 4.2, center: [48.600, 112.422]) + circle(r: 3.4, center: [55.200, 106.188]) + circle(r: 4.0, center: [61.400, 100.333]) + circle(r: 3.3, center: [67.600, 94.477])
+    frame = rect(52, 68, center: [36, 59.3], corner: 1.5)
+    sill = slot(from: [8.8, 25.2], to: [63.2, 25.2], width: 3.6) + circle(r: 2.6, center: [15.000, 24.400]) + circle(r: 2.2, center: [27.000, 24.400]) + circle(r: 2.7, center: [40.000, 24.400]) + circle(r: 2.3, center: [53.000, 24.400])
+    ground_snow = path([-1, -1], line([73, -1]), line([73, 4.067]), spline([[66.833, 3.136], [60.667, 3.519], [54.500, 4.871], [48.333, 5.980], [42.167, 5.851], [36.000, 4.600], [29.833, 3.349], [23.667, 3.220], [17.500, 4.329], [11.333, 5.681], [5.167, 6.064], [-1.000, 5.133]]))
+    chimney_cap = rect(10, 3.4, center: [56.25, 129.2])
+    merry = text("M", height: 7.0, font: bold, at: [24.85, 97.2], align: center) + text("e", height: 7.0, font: bold, at: [32.61, 97.2], align: center) + text("r", height: 7.0, font: bold, at: [37.92, 97.2], align: center) + text("r", height: 7.0, font: bold, at: [42.31, 97.2], align: center) + text("y", height: 7.0, font: bold, at: [47.96, 97.2], align: center)
+    christmas = text("C", height: 7.2, font: bold, at: [11.75, 9.8], align: center) + text("h", height: 7.2, font: bold, at: [19.08, 9.8], align: center) + text("r", height: 7.2, font: bold, at: [24.56, 9.8], align: center) + text("i", height: 7.2, font: bold, at: [28.54, 9.8], align: center) + text("s", height: 7.2, font: bold, at: [33.12, 9.8], align: center) + text("t", height: 7.2, font: bold, at: [38.30, 9.8], align: center) + text("m", height: 7.2, font: bold, at: [45.89, 9.8], align: center) + text("a", height: 7.2, font: bold, at: [54.98, 9.8], align: center) + text("s", height: 7.2, font: bold, at: [61.41, 9.8], align: center)
+    star = polygon([[36.000, 117.400], [37.284, 113.967], [40.945, 113.807], [38.077, 111.525], [39.056, 107.993], [36.000, 110.016], [32.944, 107.993], [33.923, 111.525], [31.055, 113.807], [34.716, 113.967]])
+    hinge_strip = rect(11.4, 200, center: [-0.3, 60])
+    free_strip = rect(5.4, 98, center: [69.3, 48.9])
+    house = polygon([[0.200, 0.000], [72.000, 0.000], [72.000, 98.000], [60.500, 108.861], [60.500, 130.000], [52.000, 130.000], [52.000, 116.889], [36.000, 132.000], [0.200, 98.200]])
+    // Tips finer than the nozzle are rounded off
+    red = round(house - (roof_snow + snow_drips + frame + sill + ground_snow + chimney_cap + merry + christmas + star + hinge_strip + free_strip), 0.2)
+  }
+  red = extrude(red_plan, 0.4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

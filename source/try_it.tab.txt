@@ -1,0 +1,447 @@
+{
+ "title": "Try it",
+ "about": "Open the house and add four photos",
+ "show": "world",
+ "format": "3.154",
+ "physics": 8,
+ "result": "illustrated",
+ "place": "desk",
+ "scaleProp": false,
+ "design": {
+  "flexible": [
+   "front_out",
+   "front_in",
+   "back_out",
+   "back_in"
+  ]
+ },
+ "joints": {
+  "house.fold": {
+   "friction": "0.01 N·m"
+  }
+ },
+ "grips": {
+  "house.front_w": {
+   "kind": "edge",
+   "at": [
+    71,
+    45,
+    -2
+   ],
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "house.back_w": {
+   "kind": "edge",
+   "at": [
+    -71,
+    45,
+    -2
+   ],
+   "from": [
+    -1,
+    0,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "props": {
+  "mug": {
+   "model": "mug",
+   "at": [
+    -150,
+    110,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    200
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "title": "Open and close",
+   "seconds": 13,
+   "expect": [
+    "design stays upright"
+   ],
+   "camera": {
+    "from": [
+     -22,
+     10
+    ],
+    "at": [
+     36,
+     0,
+     66
+    ],
+    "span": 250
+   },
+   "joints": {
+    "house.fold": {
+     "start": 180
+    }
+   },
+   "steps": [
+    {
+     "t": 0.8,
+     "for": 1.8,
+     "drive": "house.fold",
+     "to": 60,
+     "hold": 999,
+     "hand": false,
+     "button": "Open the house"
+    },
+    {
+     "t": 0.8,
+     "for": 1.8,
+     "camera": {
+      "from": [
+       62,
+       12
+      ],
+      "at": [
+       20,
+       0,
+       63
+      ],
+      "span": 290
+     }
+    },
+    {
+     "t": 4.6,
+     "for": 2.8,
+     "camera": {
+      "from": [
+       -98,
+       11
+      ],
+      "at": [
+       20,
+       0,
+       63
+      ],
+      "span": 290
+     }
+    },
+    {
+     "t": 10,
+     "for": 1.8,
+     "drive": "house.fold",
+     "to": 179,
+     "hold": 999,
+     "hand": false,
+     "button": "Close the house"
+    },
+    {
+     "t": 10,
+     "for": 1.8,
+     "camera": {
+      "from": [
+       -22,
+       10
+      ],
+      "at": [
+       36,
+       0,
+       66
+      ],
+      "span": 250
+     }
+    }
+   ]
+  },
+  {
+   "title": "Add the photos",
+   "seconds": 18,
+   "design": {
+    "flexible": [
+     "front_out",
+     "front_in",
+     "back_out",
+     "back_in"
+    ],
+    "at": [
+     0,
+     -60,
+     0
+    ],
+    "turn": [
+     90,
+     0,
+     180
+    ]
+   },
+   "props": {
+    "mug": {
+     "at": [
+      -190,
+      150,
+      0
+     ]
+    }
+   },
+   "expect": [
+    "design stays upright"
+   ],
+   "camera": {
+    "from": [
+     0,
+     54
+    ],
+    "at": [
+     0,
+     -2,
+     0
+    ],
+    "span": 385
+   },
+   "joints": {
+    "house.fold": {
+     "start": 0
+    }
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": 0.02,
+     "change": "front_out",
+     "shift": [
+      78,
+      49,
+      1.5
+     ]
+    },
+    {
+     "t": 0,
+     "for": 0.02,
+     "change": "front_in",
+     "shift": [
+      -78,
+      -49,
+      -2.4
+     ]
+    },
+    {
+     "t": 0,
+     "for": 0.02,
+     "change": "back_out",
+     "shift": [
+      -78,
+      49,
+      1.5
+     ]
+    },
+    {
+     "t": 0,
+     "for": 0.02,
+     "change": "back_in",
+     "shift": [
+      78,
+      -49,
+      -2.4
+     ]
+    },
+    {
+     "t": 1,
+     "for": 0.35,
+     "change": "front_out",
+     "shift": [
+      78,
+      49,
+      -30.5
+     ],
+     "button": "Add the outer two"
+    },
+    {
+     "t": 1.35,
+     "for": 0.8,
+     "change": "front_out",
+     "shift": [
+      0,
+      0,
+      -32
+     ]
+    },
+    {
+     "t": 2.2,
+     "for": 0.55,
+     "change": "front_out",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 2,
+     "for": 0.35,
+     "change": "back_out",
+     "shift": [
+      -78,
+      49,
+      -30.5
+     ]
+    },
+    {
+     "t": 2.35,
+     "for": 0.8,
+     "change": "back_out",
+     "shift": [
+      0,
+      0,
+      -32
+     ]
+    },
+    {
+     "t": 3.2,
+     "for": 0.55,
+     "change": "back_out",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 5,
+     "for": 0.35,
+     "change": "front_in",
+     "shift": [
+      -78,
+      -49,
+      29.6
+     ],
+     "button": "Add the inner two"
+    },
+    {
+     "t": 5.35,
+     "for": 0.8,
+     "change": "front_in",
+     "shift": [
+      0,
+      0,
+      32
+     ]
+    },
+    {
+     "t": 6.2,
+     "for": 0.55,
+     "change": "front_in",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 6,
+     "for": 0.35,
+     "change": "back_in",
+     "shift": [
+      78,
+      -49,
+      29.6
+     ]
+    },
+    {
+     "t": 6.35,
+     "for": 0.8,
+     "change": "back_in",
+     "shift": [
+      0,
+      0,
+      32
+     ]
+    },
+    {
+     "t": 7.2,
+     "for": 0.55,
+     "change": "back_in",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 9,
+     "for": 2.2,
+     "carry": "design",
+     "to": [
+      0,
+      0,
+      1
+     ],
+     "turn": [
+      0,
+      0,
+      210
+     ],
+     "lift": 30,
+     "hand": false,
+     "hold": 0.1,
+     "button": "Stand it up"
+    },
+    {
+     "t": 11.1,
+     "for": 1.6,
+     "drive": "house.fold",
+     "to": 60,
+     "hold": 999,
+     "hand": false
+    },
+    {
+     "t": 9,
+     "for": 2.4,
+     "camera": {
+      "from": [
+       0,
+       11
+      ],
+      "at": [
+       0,
+       0,
+       62
+      ],
+      "span": 290
+     }
+    },
+    {
+     "t": 14.2,
+     "for": 2.4,
+     "carry": "design",
+     "to": [
+      0,
+      0,
+      1
+     ],
+     "turn": [
+      0,
+      0,
+      30
+     ],
+     "lift": 14,
+     "hand": false,
+     "hold": 0.2,
+     "button": "See the front"
+    }
+   ]
+  }
+ ]
+}

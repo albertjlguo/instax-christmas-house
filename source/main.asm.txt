@@ -1,0 +1,18 @@
+partdown 2
+assembly "Christmas house photo frame" {
+  use house = assembly("house.asm")
+  use front_out = part("photo_tree.part")
+  use front_in = part("photo_hill.part")
+  use back_out = part("photo_city.part")
+  use back_in = part("photo_sea.part")
+
+  frame stand = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  joint up = fixed(stand, house.front_w.base, same_way: true)
+  pose shut = [house.fold: 180 deg]
+  pose half_open = [house.fold: 60 deg]
+
+  joint put1 = fixed(house.front_w.out_photo, front_out.back, same_way: true)
+  joint put2 = fixed(house.front_w.in_photo, front_in.back, same_way: true)
+  joint put3 = fixed(house.back_w.out_photo, back_out.back, same_way: true)
+  joint put4 = fixed(house.back_w.in_photo, back_in.back, same_way: true)
+}

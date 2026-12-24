@@ -1,0 +1,13 @@
+partdown 2
+// The house is one print: both halves, the hinge and both colors come off the bed together
+assembly "House (one print, no assembly)" {
+  use front_w = part("front_w.part")
+  use front_c = part("front_c.part")
+  use back_w = part("back_w.part")
+  use back_c = part("back_c.part")
+
+  joint red_f = fixed(front_w.base, front_c.base, same_way: true)
+  // why: it rests at 0, flat open, because the print file is made in this position. 180 is shut
+  joint fold = revolute(front_w.hinge, back_w.hinge, same_way: true, limit: 0..180 deg, at: 0 deg)
+  joint red_b = fixed(back_w.base, back_c.base, same_way: true)
+}

@@ -1,0 +1,32 @@
+partdown 2
+part "Photo, Christmas tree" {
+  use front = part("front_w.part")
+  material "Photo paper" (density: 0.001 g/mm3)
+  color "#fbfaf6"
+  bought
+  designation ""
+  let w = front.photo_w
+  let h = front.photo_h
+  // An Instax Mini picture is 46 x 62, with the wide white border below it
+  let pw = 46
+  let ph = 62
+  // rough: the top border is a guess
+  let py = h / 2 - 7 - ph / 2
+  sketch sheet_plan on xy { sheet = rect(w, h) }
+  sheet = extrude(sheet_plan, 0.25)
+  color sheet.bottom "#2f2e31"
+  // rough: a stand-in picture
+  sketch picture_plan on xy(0.25) { picture = rect(pw, ph, center: [0, py]) }
+  picture = extrude(picture_plan, 0.02)
+  color picture.top "#27466b"
+  sketch snow_plan on xy(0.25) { snow = polygon([[pw * -0.5, py + ph * -0.5], [pw * 0.5, py + ph * -0.5], [pw * 0.5, py + ph * -0.27], [pw * 0.1, py + ph * -0.2], [pw * -0.5, py + ph * -0.3]]) }
+  snow = extrude(snow_plan, 0.03)
+  color snow.top "#eef2f5"
+  sketch tree_plan on xy(0.25) { tree = polygon([[-2, py - 21], [2, py - 21], [2, py - 16], [14, py - 16], [7.5, py - 5], [11, py - 5], [5.5, py + 5], [8, py + 5], [0, py + 18], [-8, py + 5], [-5.5, py + 5], [-11, py - 5], [-7.5, py - 5], [-14, py - 16], [-2, py - 16]]) }
+  tree = extrude(tree_plan, 0.04)
+  color tree.top "#2f7d4f"
+  sketch star_plan on xy(0.25) { star = circle(d: 6, center: [0, py + 19]) }
+  star = extrude(star_plan, 0.05)
+  color star.top "#f6d365"
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
