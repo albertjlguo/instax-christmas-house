@@ -114,4 +114,8 @@ I designed this with Claude, in an artifact type called 3D Builds. The files in 
 
 I have only printed the 3MF files. The STEP and STL files have the same shape but are untested.
 
+## License
+
+You are welcome to print, change, share and even sell this design, under the [Creative Commons Attribution 4.0 license](LICENSE). Please credit [albertjlguo](https://github.com/albertjlguo), link to the license and say if you changed anything.
+
 This is a hobby project, printed on one printer. Keep it out of hot cars and away from heaters, because PLA softens. It is not affiliated with Fujifilm.
